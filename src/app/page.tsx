@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useMemo, ChangeEvent, useEffect } from "react";
@@ -127,7 +128,7 @@ export default function HomePage() {
 
   if (isLoading) {
     return (
-      <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-background/80 backdrop-blur-sm">
+      <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-background/80 backdrop-blur-sm p-4 text-center">
         <Dices className="h-16 w-16 animate-spin text-primary" />
         <h2 className="mt-4 text-2xl font-bold">Analyzing the Squad...</h2>
         <p className="mt-2 text-lg text-muted-foreground animate-pulse">{loadingJoke}</p>
@@ -145,19 +146,19 @@ export default function HomePage() {
 
   return (
     <div className="container mx-auto flex flex-col items-center p-4 text-center">
-      <div className="mt-8">
+      <div className="my-4 md:my-8">
         <h1 className="text-4xl md:text-6xl font-bold tracking-tighter text-primary">
           Find Your Useless Friend
         </h1>
-        <p className="mt-2 text-lg text-muted-foreground max-w-2xl">
+        <p className="mt-2 text-md md:text-lg text-muted-foreground max-w-2xl">
           Upload some photos, choose a theme, and let our highly advanced, totally serious AI find the perfect match. What could possibly go wrong?
         </p>
       </div>
 
-      <div className="mt-8 grid grid-cols-1 md:grid-cols-1 gap-8 w-full max-w-4xl">
-        <Card className="w-full p-6 bg-card/70 backdrop-blur-lg shadow-2xl border-primary/20">
+      <div className="grid grid-cols-1 md:grid-cols-1 gap-8 w-full max-w-4xl">
+        <Card className="w-full p-4 md:p-6 bg-card/70 backdrop-blur-lg shadow-2xl border-primary/20">
           <CardContent className="p-0">
-             <div className="flex flex-col items-center gap-2 mb-8">
+             <div className="flex flex-col items-center gap-2 mb-6 md:mb-8">
               <Sparkles className="text-accent" />
               <h3 className="text-xl font-semibold">The Boys Are Back In Town!</h3>
             </div>

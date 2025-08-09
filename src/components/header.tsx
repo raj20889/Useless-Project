@@ -34,14 +34,14 @@ const Header = () => {
   return (
     <>
       <header className="sticky top-0 z-40 w-full bg-background/60 backdrop-blur-lg border-b">
-        <div className="container mx-auto flex h-20 items-center justify-between">
+        <div className="container mx-auto flex h-20 items-center justify-between px-4">
           <Link href="/" className="flex items-center gap-2" onClick={handleLogoClick}>
             <div className="bg-primary p-2 rounded-lg">
               <Ghost className="h-6 w-6 text-primary-foreground" />
             </div>
-            <span className="text-xl font-bold tracking-tighter">UselessFriend</span>
+            <span className="text-lg sm:text-xl font-bold tracking-tighter">UselessFriend</span>
           </Link>
-          <nav className="flex items-center gap-2 rounded-full border bg-muted/50 p-1">
+          <nav className="flex items-center gap-1 sm:gap-2 rounded-full border bg-muted/50 p-1">
             {navItems.map((item) => {
               const isActive = item.href === pathname;
               
