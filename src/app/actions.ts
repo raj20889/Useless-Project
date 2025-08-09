@@ -1,7 +1,7 @@
 "use server";
 
 import type { GenerateUselessFriendMatchOutput, GenerateUselessFriendMatchInput } from "@/ai/flows/generate-useless-friend-match";
-import { incrementMatchCount } from "@/services/match-service";
+import { incrementMatchCount, getMatchCounts as getCounts } from "@/services/match-service";
 
 type ActionResult = 
   | { success: true; data: GenerateUselessFriendMatchOutput }
@@ -31,4 +31,8 @@ export async function getUselessFriendMatch(
     const result = createMockResponse(input.scenario);
     await incrementMatchCount(input.scenario);
     return { success: true, data: result };
+}
+
+export async function getMatchCounts() {
+    return await getCounts();
 }

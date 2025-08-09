@@ -5,7 +5,7 @@ import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip } from 'recha
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { HeartPulse, Sliders, Vote } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
-import { getMatchCounts } from '@/services/match-service';
+import { getMatchCounts } from '@/app/actions';
 
 const RADIAN = Math.PI / 180;
 const renderCustomizedLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, value }: any) => {
