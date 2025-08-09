@@ -1,9 +1,11 @@
 "use client";
 
+import { useEffect, useState } from 'react';
 import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip } from 'recharts';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { HeartPulse, Sliders, Vote } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
+import { getMatchCounts } from '@/services/match-service';
 
 const RADIAN = Math.PI / 180;
 const renderCustomizedLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, value }: any) => {
@@ -18,14 +20,27 @@ const renderCustomizedLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, val
   );
 };
 
-interface MatchesClientPageProps {
-  counts: {
+interface MatchCounts {
     girls: number;
     boys: number;
-  }
 }
 
-export function MatchesClientPage({ counts }: MatchesClientPageProps) {
+interface MatchesClientPageProps {
+  counts: MatchCounts;
+}
+
+export function MatchesClientPage({ counts: initialCounts }: MatchesClientPageProps) {
+  const [counts, setCounts] = useState(initialCounts);
+
+  useEffect(() => {
+    const interval = setInterval(async () => {
+      const newCounts = await getMatchCounts();
+      setCounts(newCounts);
+    }, 5000); // Refetch every 5 seconds
+
+    return () => clearInterval(interval);
+  }, []);
+
   const { girls: girlsCount, boys: boysCount } = counts;
 
   const data = [
