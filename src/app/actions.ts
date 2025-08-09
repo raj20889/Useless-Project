@@ -1,10 +1,6 @@
 "use server";
 
-import {
-  generateUselessFriendMatch,
-  type GenerateUselessFriendMatchInput,
-} from "@/ai/flows/generate-useless-friend-match";
-import type { GenerateUselessFriendMatchOutput } from "@/ai/flows/generate-useless-friend-match";
+import type { GenerateUselessFriendMatchOutput, GenerateUselessFriendMatchInput } from "@/ai/flows/generate-useless-friend-match";
 import { incrementMatchCount } from "@/services/match-service";
 
 type ActionResult = 
@@ -31,16 +27,8 @@ const createMockResponse = (scenario: 'girls-seeking-boy' | 'boys-seeking-girl')
 export async function getUselessFriendMatch(
   input: GenerateUselessFriendMatchInput
 ): Promise<ActionResult> {
-  let result;
-  try {
-    result = await generateUselessFriendMatch(input);
+    // AI call is disabled to prevent deployment issues. Returning mock data instead.
+    const result = createMockResponse(input.scenario);
     await incrementMatchCount(input.scenario);
     return { success: true, data: result };
-  } catch (error) {
-    console.error("AI call failed, returning mock data. Error:", error);
-    // Return a mock response so the app can continue without a real AI call.
-    result = createMockResponse(input.scenario);
-    await incrementMatchCount(input.scenario);
-    return { success: true, data: result };
-  }
 }
